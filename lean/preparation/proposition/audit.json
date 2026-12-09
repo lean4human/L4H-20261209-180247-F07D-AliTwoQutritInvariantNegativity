@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict positivity excludes Γ = 0, which would give trivial evolution. The time predicates include t = 0 and range over all later real times.",
+      "clause": "rate-and-domain",
+      "conclusion": "Fixing a rate and a density matrix leaves the full implication from positive constant negativity to stationarity for that pair.",
+      "definitions": "Two local computational bases of size three give Fin 3 × Fin 3 for both matrix indices and complex entries for the tensor-product state.",
+      "dependencies": "The only target import is Mathlib. The local matrix abbreviation in line 6 gives exactly the finite complex matrix type used in line 46.",
+      "hypotheses": "The paper takes Γ to be the phase-damping rate in §II and gives its nontrivial dephasing model a positive rate. The density conditions are the next clauses.",
+      "nonvacuity": "The documented TrureTuring instance uses the admissible real rate Γ = 2 and a density matrix on the stipulated nine-dimensional space.",
+      "quantifiers": "The quantifiers range over every real dephasing rate and, for each positive rate, every matrix representing an initial state on the two-qutrit space.",
+      "scope_and_credit": "This formalizes Ali’s §V conjecture under the §II dynamics for the complete state space, with Eq. (18) and the pure-state sample supplying evidence in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness includes singular states, which is essential for states supported on a smaller subspace of the same tensor product.",
+      "clause": "density-matrix",
+      "conclusion": "The two conditions make the input a physical state to which the later equality of negativities and the statement about stationarity apply.",
+      "definitions": "A finite-dimensional density matrix is a positive semidefinite complex matrix with trace one. Matrix PosSemidef encodes the requisite Hermitian positivity.",
+      "dependencies": "Mathlib provides Matrix.PosSemidef and Matrix.trace. The frozen clause compares the complex trace with the complex unit.",
+      "hypotheses": "The two conditions implement the positivity and unit-trace conventions stated in §II when Ali introduces the Kraus representation.",
+      "nonvacuity": "The fixed upstream witness is certified positive semidefinite and of trace one by rho_posSemidef and rho_trace at upstream lines 82–90.",
+      "quantifiers": "Positive semidefiniteness and trace one apply to each universally quantified initial matrix before the negativity and time premises are imposed.",
+      "scope_and_credit": "The initial-state convention belongs to Ali’s channel model. The later two-level-support counterexample is a density matrix in this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero γ is one and all three ω coefficients are zero. For finite nonnegative time γ stays positive, including when it tends to zero asymptotically.",
+      "clause": "dephasing-coefficients",
+      "conclusion": "These four functions supply the numerical diagonal entries of the three Kraus matrices defining the specified time evolution.",
+      "definitions": "Gamma is exp of −Γt/2. The first radical contains 1−γ², the second coefficient multiplies that radical by −γ², and the third multiplies a 1+γ² radical by 1−γ².",
+      "dependencies": "The Lean functions use Real.exp, Real.sqrt and real arithmetic. Their powers and radical arguments reproduce the expressions following Eq. (3).",
+      "hypotheses": "For Γ > 0 and t ≥ 0, the exponential lies in (0, 1], so both radicands in Ali’s coefficient formulas are nonnegative on the target domain.",
+      "nonvacuity": "At Γ = 2 and t = 1 the definitions take values in the physical domain and give γ strictly between zero and one.",
+      "quantifiers": "Each coefficient is a function of a real rate Γ and real time t, evaluated by the claim at positive rates and nonnegative times.",
+      "scope_and_credit": "Ali gives the coefficients in §II, p. 2. The fixed TrureTuring module reuses these same coefficients at upstream lines 31–39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero D₁ is the identity matrix and D₂ and D₃ are zero. Each diagonal rule covers all nine basis positions.",
+      "clause": "computational-basis-and-kraus-operators",
+      "conclusion": "These rules produce precisely the three diagonal matrices that the source inserts into its operator-sum evolution.",
+      "definitions": "The product order lists 00 through 22 lexicographically. D₁ puts γ at equal pairs, D₂ uses ω₁ at 00 and ω₂ at 11 and 22, and D₃ uses ω₃ at 11 and 22.",
+      "dependencies": "Matrix.diagonal kills off-diagonal entries. The Fin 3 product index tests encode the listed positions without dependence on enumeration order in Lean.",
+      "hypotheses": "The scalar expressions follow Ali’s Eq. (3). Each diagonal rule includes all remaining entries, including ones in D₁ and zeros in D₂ and D₃.",
+      "nonvacuity": "Every branch of the diagonal rules has indices in the basis. The positions 00, 11 and 22 occur, as do the six unequal-index pairs.",
+      "quantifiers": "The three matrices are defined at every rate and time in the claim. Their diagonal is indexed by all ordered pairs of labels in Fin 3.",
+      "scope_and_credit": "The computational labels and Kraus matrices come from Ali’s §II, p. 2, with the first component belonging to A and the second to B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time-zero operator sum returns the input. For positive time the Eq. (4) factors γ and γ⁴ attenuate their designated coherences.",
+      "clause": "evolution",
+      "conclusion": "The frozen operation therefore computes the evolved state that appears inside the negativity premise and in the whole-state equality.",
+      "definitions": "The operator sum is D₁ᴴρD₁ + D₂ᴴρD₂ + D₃ᴴρD₃. The conjugate transpose is on the left, as in Ali’s displayed equation.",
+      "dependencies": "The frozen evolution uses the three local Kraus definitions and Mathlib’s matrix multiplication, matrix addition and conjugate transpose.",
+      "hypotheses": "On the positive-rate, nonnegative-time domain the Kraus coefficients have squared magnitudes adding to one at each diagonal position, preserving trace.",
+      "nonvacuity": "The fixed witness supplies a nonzero coherence with an attenuating factor, so the channel can change a physical density matrix.",
+      "quantifiers": "The map takes a rate, a time and an arbitrary two-qutrit matrix, so the same map can appear at every quantified time in both predicates.",
+      "scope_and_credit": "Eq. (3) is Ali’s channel definition. Eq. (4) gives its entrywise evolution for an arbitrary initial state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries are fixed, so partial transpose preserves trace. For a Hermitian input it also preserves Hermiticity.",
+      "clause": "partial-transpose",
+      "conclusion": "The coordinate map yields exactly the operator whose spectrum or trace norm determines the negativity in the next clause.",
+      "definitions": "Partial transpose on B reads the original matrix at row (i,l) and column (k,j), exchanging the second local indices only.",
+      "dependencies": "The Lean definition is a direct matrix-entry function over product indices and uses no theorem about any selected subfamily of states.",
+      "hypotheses": "The product basis orders A first and B second in §II. Section IV identifies B explicitly in the discussion preceding the partial-transpose eigenvalues.",
+      "nonvacuity": "The index swap is defined on all nine-by-nine matrices, including the positive semidefinite trace-one inputs and their evolved states.",
+      "quantifiers": "The coordinate identity is used for every row (i,j) and column (k,l), with all four local indices ranging over Fin 3.",
+      "scope_and_credit": "Ali uses the bipartite partial transpose in §III.A and gives the subsystem-B convention in §IV, p. 4, before Eq. (19).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive partial transpose has norm one and negativity zero. The definition includes singular matrices and zero eigenvalues.",
+      "clause": "trace-norm-and-negativity",
+      "conclusion": "The singular values of the Hermitian partial transpose are the absolute eigenvalues. Half the excess over trace one is therefore the absolute sum of the negative eigenvalues.",
+      "definitions": "For a complex matrix the norm is the real trace of the positive square root of XᴴX. Negativity uses the norm after partial transpose, subtracts one and divides by two.",
+      "dependencies": "Lean uses Mathlib’s CFC.sqrt on the positive semidefinite product AᴴA and RCLike.re on its trace. On this product the square-root trace is real.",
+      "hypotheses": "For positive semidefinite trace-one input, its partial transpose is Hermitian of trace one. The channel preserves these density conditions for its output.",
+      "nonvacuity": "The fixed source records a density matrix of negativity 1/4, so the normalization yields a strictly positive value within the target domain.",
+      "quantifiers": "The functions can evaluate every matching matrix. The trace-norm form is compared with the paper’s spectral definition on density matrices.",
+      "scope_and_credit": "Ali’s §III.A credits negativity to reference [51] and uses it for bipartite entanglement. The trace-norm formula is the equivalent normalization on states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero negativity is excluded, including the PPT boundary and cases where negativity cannot detect entanglement.",
+      "clause": "strictly-positive-initial-negativity",
+      "conclusion": "The strict positivity premise and the constancy premise jointly ask about a positive value throughout the motion before requiring stationarity.",
+      "definitions": "The predicate compares the normalized negativity of the initial density matrix with real zero, as the Lean order expression confirms.",
+      "dependencies": "This premise relies on the local negativity function at lines 42–43 and real order, with no extra entanglement predicate.",
+      "hypotheses": "Ali’s discussion in §III.A records that negativity detects NPT entanglement and can vanish for PPT entanglement. The formalization takes the measured positive quantity.",
+      "nonvacuity": "The fixed theorem’s initial witness has negativity 1/4 by negativity_rho, so this premise is attainable within the stated domain.",
+      "quantifiers": "The strict inequality is an additional premise on every initial density matrix already quantified at an admissible rate.",
+      "scope_and_credit": "This is the negativity-specific reading recorded in TrureTuring issue #19382 of the measure Ali uses in the study.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise includes time zero and every finite later time. An equality that begins only after an initial decay would fail this premise.",
+      "clause": "constant-negativity",
+      "conclusion": "If the equality holds throughout the trajectory, the next part of the implication asks for stationarity of the full state throughout.",
+      "definitions": "The evolved state enters the same negativity function as the initial state. Equality fixes the value from the initial instant.",
+      "dependencies": "This equality combines the local operator sum and local negativity. Its quantifier is a premise of the implication in wishpool_target_prop.",
+      "hypotheses": "The premise is imposed on an admissible density matrix with strictly positive initial negativity, so the invariant value is positive.",
+      "nonvacuity": "The fixed upstream lemma negativity_evolve establishes this premise for every real nonnegative time for the witness at rate two.",
+      "quantifiers": "The premise quantifies over every real t with 0 ≤ t and retains the same Γ and the same initial matrix throughout.",
+      "scope_and_credit": "Section I says entanglement remains constant throughout the dynamical process. Figure 2 and the separate late freezing observations do not assert this premise for all states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero satisfies the consequent automatically. To disprove the universal implication it suffices to give one later time of strict change, and the fixed instance uses time one.",
+      "clause": "stationarity",
+      "conclusion": "The frozen proposition asserts stationarity from positive constant negativity. Upstream result proves its negation by providing a state whose trajectory moves.",
+      "definitions": "Stationarity means equality of the entire evolved matrix with the initial matrix at every time in the specified domain.",
+      "dependencies": "The target’s consequent uses the same aliQutritEvolve as its premise. Eq. (4) also relates failure of stationarity to Ali’s description of continuously changing states.",
+      "hypotheses": "The implication uses all prior premises. Under Eq. (4), a moving state has a nonzero coherence with strictly decreasing factor γ or γ⁴ at positive rate.",
+      "nonvacuity": "The upstream claim is tested by a mixed density matrix of constant positive negativity whose evolution differs from its initial state at time one.",
+      "quantifiers": "The consequent also ranges over every nonnegative real time, for the very same rate and initial density matrix bound in the first two lines.",
+      "scope_and_credit": "The conjecture is Ali’s in §V, p. 6. The later disproof is TrureTuring’s fixed result and is scoped to negativity under this channel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e4c41953dd9cffe991f4dd29d1997544ba079834f8444af484e3fcb5f4d1000",
+  "repository": "lean4human/L4H-20261209-180247-F07D-AliTwoQutritInvariantNegativity",
+  "reviewer_operation": "site-review-5E489toLSxAI3khpHG0rcvpdt46udQ-KLkDBGbZeLW4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review checked the final §V conjecture with the throughout-the-evolution wording of §I, the computational basis and Kraus evolution of §II including Eqs. (3) and (4), and the bipartite negativity discussion of §III.A. In light of the channel’s entrywise attenuation, the full-state stationarity conclusion expresses the asserted absence of a moving state with constant positive negativity. The frozen clauses cover the state and parameter domains, the definitions, the positive and constant negativity premises and the stationarity conclusion. Both decoded language versions give those same conditions, and the original conjecture credit and the later refutation credit agree with their respective sources.",
+  "source_digest": "9137a512d6184b9634ddb1bfec5eeba6a9994e86b56534726dfeaf777f258947",
+  "target_id": "proposition"
+}
