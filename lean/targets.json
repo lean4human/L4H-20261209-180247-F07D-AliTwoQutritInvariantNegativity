@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180247-F07D-AliTwoQutritInvariantNegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Phi_{\\Gamma,t}$ be Ali’s collective dephasing evolution on two qutrits, and let $N$ be the negativity. Consider any real dephasing rate $\\Gamma>0$ and any initial density matrix $\\rho_0$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$. Suppose $N(\\rho_0)>0$ and the following equality holds for every real $t\\ge0$.\n$$N(\\Phi_{\\Gamma,t}(\\rho_0))=N(\\rho_0).$$\nMust the state be stationary, so that the following equality holds for every real $t\\ge0$?\n$$\\Phi_{\\Gamma,t}(\\rho_0)=\\rho_0.$$",
+          "title": "Ali’s time-invariant entanglement conjecture for two qutrits under collective dephasing",
+          "value": "The conjecture asks whether the negativity can stay strictly positive and constant from the start of dephasing even while the underlying two-qutrit state evolves."
+        },
+        "zh": {
+          "statement": "设 $\\Phi_{\\Gamma,t}$ 是 Ali 给出的双三能级系统集体退相位演化，$N$ 是负性。任取实数退相位速率 $\\Gamma>0$ 和 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上的初始密度矩阵 $\\rho_0$。假设 $N(\\rho_0)>0$，且对每个实数 $t\\ge0$ 均有\n$$N(\\Phi_{\\Gamma,t}(\\rho_0))=N(\\rho_0).$$\n该态是否必定平稳，即对每个实数 $t\\ge0$ 均满足下式？\n$$\\Phi_{\\Gamma,t}(\\rho_0)=\\rho_0.$$",
+          "title": "Ali 关于双三能级系统集体退相位下时间不变纠缠的猜想",
+          "value": "该猜想问的是，双三能级量子态在集体退相位中发生演化时，其负性能否从初始时刻起始终保持同一正值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mazhar Ali"
+        ],
+        "locator": "§V, p. 6 (PDF p. 6), final paragraph before Acknowledgements, right column, “we conjecture that under current dynamics, this feature of time-invariant entanglement may not exist for qutrit-qutrit systems.”",
+        "path": "README.md",
+        "prior_credit": "Mazhar Ali proposed the conjecture and reported the evolution of the family in Eq. (18) and a sample of 100 random pure states in §IV. TrureTuring contributors formalized the claim in issue #19382 and refuted it in the fixed Lean declaration QutritCollectiveDephasingInvariantNegativityRefutation.result.",
+        "revision": "19a0afad8f117e37ce3fbf8736505559dc8ac1b5",
+        "sha256": "9137a512d6184b9634ddb1bfec5eeba6a9994e86b56534726dfeaf777f258947"
+      },
+      "state": "preparing",
+      "target_digest": "255ce5172554123c82d165a00342619c26e12831573190c149f1d00de53e4ec6"
+    }
+  }
 }
