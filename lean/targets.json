@@ -24,6 +24,30 @@
           "value": "该猜想问的是，双三能级量子态在集体退相位中发生演化时，其负性能否从初始时刻起始终保持同一正值。"
         }
       },
+      "review": {
+        "boundary_cases": "Time zero is inside both universal time ranges and the operator sum is the identity at that time. Zero rate and zero initial negativity are excluded by the strict inequalities. Singular matrices and states supported on two levels of either factor satisfy the domain conditions if they are density matrices.",
+        "correspondence": {
+          "conclusion": "The conclusion is that the entire state equals the initial matrix for every nonnegative real time. This is the universal implication corresponding to the claimed absence of the measured feature.",
+          "correspondence": "Equation (4) multiplies matrix entries by 1, γ or γ⁴. At positive rate both decaying factors are strictly decreasing, so any trajectory that departs from its initial state has a varying entry throughout. This links the frozen stationarity predicate to the description in §I.",
+          "definitions": "The nine basis labels, the damping factor, the three coefficients and the three Kraus matrices specialize Eq. (3) of §II. The negativity in §III.A is represented by the trace norm of the subsystem-B partial transpose with the trace-one normalization.",
+          "hypotheses": "Take any positive real rate and any positive semidefinite trace-one complex density matrix on the two-qutrit space. Require strictly positive initial negativity and equality with that initial value at every nonnegative real time.",
+          "reviewer": "site-review-5E489toLSxAI3khpHG0rcvpdt46udQ-KLkDBGbZeLW4",
+          "scope": "The conjecture covers every density matrix on the nine-dimensional space, including mixed states and states with proper support. Its formal reading uses the paper’s negativity measure. The broader PPT entanglement-detection issue on PDF page 3 is a distinct question.",
+          "source_statement": "The conclusions on PDF page 6 conjecture that time-invariant entanglement may be absent in the qutrit-qutrit channel. The introduction explains the feature as an entanglement value that is constant throughout an evolving state’s trajectory."
+        },
+        "dependencies": "The target imports Mathlib and defines the channel and negativity locally with matrices, real exponential and square root, and continuous functional calculus. The separate proof citation uses the fixed TrureTuring revision and the declaration result.",
+        "domains": "The joint Hilbert space is the tensor product of two three-dimensional complex spaces. Its density matrices have Fin 3 × Fin 3 as row and column labels. Both time and the dephasing rate are real, with a positive rate and nonnegative times.",
+        "evidence": {
+          "audit_sha256": "282f5f2cb7df0e0fffd97d87f91eaa855e70f2539746c80054f873d1742f18d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e4c41953dd9cffe991f4dd29d1997544ba079834f8444af484e3fcb5f4d1000"
+        },
+        "nonvacuity": "The fixed upstream declaration uses a mixed density matrix at rate two. Its negativity is 1/4 for all nonnegative times and its coherence changes by time one. This attests that every premise can hold simultaneously in the recorded scope.",
+        "preparer": "site-publication-19a0afad8f117e37ce3fbf8736505559dc8ac1b5",
+        "reviewer": "site-review-5E489toLSxAI3khpHG0rcvpdt46udQ-KLkDBGbZeLW4",
+        "source_sha256": "9137a512d6184b9634ddb1bfec5eeba6a9994e86b56534726dfeaf777f258947",
+        "target_digest": "255ce5172554123c82d165a00342619c26e12831573190c149f1d00de53e4ec6"
+      },
       "source": {
         "authors": [
           "Mazhar Ali"
@@ -34,7 +58,7 @@
         "revision": "19a0afad8f117e37ce3fbf8736505559dc8ac1b5",
         "sha256": "9137a512d6184b9634ddb1bfec5eeba6a9994e86b56534726dfeaf777f258947"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "255ce5172554123c82d165a00342619c26e12831573190c149f1d00de53e4ec6"
     }
   }
